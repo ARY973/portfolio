@@ -1,24 +1,36 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SiteNav from "./components/SiteNav";
 
-const geistSans = Geist({
+/* Fonts are self-hosted rather than fetched from Google at build time.
+   next/font/google downloads the files on every cold build, so a hiccup
+   reaching Google takes the whole deploy down — which is exactly what
+   happened on 5 Dec 2026: the generated CSS built fine and every url()
+   inside it resolved to nothing, 26 module-not-found errors deep.
+   These are the same typefaces, as variable woff2 in app/fonts, so the
+   build no longer depends on a third party being reachable. */
+
+const geistSans = localFont({
+  src: "./fonts/geist-sans-var.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono-var.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
 /* A reference-book serif: sturdy, low contrast, made for reading,
    not a high-contrast display face. */
-const sourceSerif = Source_Serif_4({
+const sourceSerif = localFont({
+  src: "./fonts/source-serif-var.woff2",
   variable: "--font-source-serif",
-  subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: "200 900",
   display: "swap",
 });
 
