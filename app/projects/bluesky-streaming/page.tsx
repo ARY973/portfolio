@@ -2,6 +2,24 @@ import Link from "next/link";
 
 import PipelineFlow from "../../components/PipelineFlow";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Measuring a firehose before trusting it | Aryan Mudhole",
+  description: "A Kafka pipeline over the Bluesky Jetstream firehose \u2014 one topic keyed by DID so a record's create and delete stay ordered, raw events landed as Bronze, then folded into current state as Silver\u2026",
+  openGraph: {
+    title: "Measuring a firehose before trusting it | Aryan Mudhole",
+    description: "A Kafka pipeline over the Bluesky Jetstream firehose \u2014 one topic keyed by DID so a record's create and delete stay ordered, raw events landed as Bronze, then folded into current state as Silver\u2026",
+    url: "/projects/bluesky-streaming",
+    type: "article",
+  },
+  twitter: {
+    title: "Measuring a firehose before trusting it | Aryan Mudhole",
+    description: "A Kafka pipeline over the Bluesky Jetstream firehose \u2014 one topic keyed by DID so a record's create and delete stay ordered, raw events landed as Bronze, then folded into current state as Silver\u2026",
+  },
+  alternates: { canonical: "/projects/bluesky-streaming" },
+};
+
 const STAGES = [
   {
     name: "Producer",

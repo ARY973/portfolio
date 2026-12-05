@@ -2,6 +2,24 @@ import Link from "next/link";
 
 import PipelineFlow from "../../components/PipelineFlow";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Getting justice-system data to the people analysing it | Aryan Mudhole",
+  description: "The pipeline behind the Community Justice Administration programme at USU's Transforming Communities Institute. Five Airtable tables through raw, coded and analysis-ready stages, delivered to Box\u2026",
+  openGraph: {
+    title: "Getting justice-system data to the people analysing it | Aryan Mudhole",
+    description: "The pipeline behind the Community Justice Administration programme at USU's Transforming Communities Institute. Five Airtable tables through raw, coded and analysis-ready stages, delivered to Box\u2026",
+    url: "/projects/cja-pipeline",
+    type: "article",
+  },
+  twitter: {
+    title: "Getting justice-system data to the people analysing it | Aryan Mudhole",
+    description: "The pipeline behind the Community Justice Administration programme at USU's Transforming Communities Institute. Five Airtable tables through raw, coded and analysis-ready stages, delivered to Box\u2026",
+  },
+  alternates: { canonical: "/projects/cja-pipeline" },
+};
+
 const STAGES = [
   {
     name: "Bronze · raw",

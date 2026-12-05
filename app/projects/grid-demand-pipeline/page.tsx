@@ -2,6 +2,24 @@ import Link from "next/link";
 
 import PipelineFlow from "../../components/PipelineFlow";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "A pipeline that runs without me | Aryan Mudhole",
+  description: "Hourly electricity demand and day-ahead forecast from the EIA API v2, landed through Bronze, Silver and Gold Delta tables on Databricks. Three dependent tasks on a two-hourly schedule, with\u2026",
+  openGraph: {
+    title: "A pipeline that runs without me | Aryan Mudhole",
+    description: "Hourly electricity demand and day-ahead forecast from the EIA API v2, landed through Bronze, Silver and Gold Delta tables on Databricks. Three dependent tasks on a two-hourly schedule, with\u2026",
+    url: "/projects/grid-demand-pipeline",
+    type: "article",
+  },
+  twitter: {
+    title: "A pipeline that runs without me | Aryan Mudhole",
+    description: "Hourly electricity demand and day-ahead forecast from the EIA API v2, landed through Bronze, Silver and Gold Delta tables on Databricks. Three dependent tasks on a two-hourly schedule, with\u2026",
+  },
+  alternates: { canonical: "/projects/grid-demand-pipeline" },
+};
+
 const STAGES = [
   {
     name: "Ingest",

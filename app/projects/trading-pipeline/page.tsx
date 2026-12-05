@@ -2,6 +2,24 @@ import Link from "next/link";
 
 import PipelineFlow from "../../components/PipelineFlow";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "An automated trading pipeline, end to end | Aryan Mudhole",
+  description: "SEC 10-K filings through EDGAR, sentiment scored by Groq Llama 3, quantitative signals (RSI, P/E, momentum) and XGBoost predictions, executing daily paper trades through the Alpaca API. Runs\u2026",
+  openGraph: {
+    title: "An automated trading pipeline, end to end | Aryan Mudhole",
+    description: "SEC 10-K filings through EDGAR, sentiment scored by Groq Llama 3, quantitative signals (RSI, P/E, momentum) and XGBoost predictions, executing daily paper trades through the Alpaca API. Runs\u2026",
+    url: "/projects/trading-pipeline",
+    type: "article",
+  },
+  twitter: {
+    title: "An automated trading pipeline, end to end | Aryan Mudhole",
+    description: "SEC 10-K filings through EDGAR, sentiment scored by Groq Llama 3, quantitative signals (RSI, P/E, momentum) and XGBoost predictions, executing daily paper trades through the Alpaca API. Runs\u2026",
+  },
+  alternates: { canonical: "/projects/trading-pipeline" },
+};
+
 const STAGES = [
   {
     name: "Fetch prices and filings",

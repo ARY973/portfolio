@@ -22,10 +22,31 @@ const sourceSerif = Source_Serif_4({
   display: "swap",
 });
 
+const SITE = "https://portfolio-aryan-mudhole.vercel.app";
+const TITLE = "Aryan Mudhole, Data Analyst";
+const DESCRIPTION =
+  "Data analyst and MMIS candidate at Utah State University's Huntsman School of Business. Justice-system data, meal-delivery reporting, credit-risk modelling.";
+
 export const metadata: Metadata = {
-  title: "Aryan Mudhole, Data Analyst",
-  description:
-    "Data analyst and MMIS candidate at Utah State University's Huntsman School of Business. Justice-system data, meal-delivery reporting, credit-risk modelling.",
+  /* Without metadataBase, Next resolves Open Graph image URLs against
+     localhost, so every shared link renders a broken card in production.
+     Each route's opengraph-image.tsx is picked up automatically and resolved
+     against this. */
+  metadataBase: new URL(SITE),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: TITLE,
+    url: SITE,
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

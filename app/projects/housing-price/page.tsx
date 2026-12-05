@@ -1,5 +1,23 @@
 import Link from "next/link";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Housing signals across 335 US cities | Aryan Mudhole",
+  description: "Merged socio-economic datasets for 335 cities into one regression model, then read it for pricing patterns and growth signals, written as a narrative a non-technical reader can act on rather than\u2026",
+  openGraph: {
+    title: "Housing signals across 335 US cities | Aryan Mudhole",
+    description: "Merged socio-economic datasets for 335 cities into one regression model, then read it for pricing patterns and growth signals, written as a narrative a non-technical reader can act on rather than\u2026",
+    url: "/projects/housing-price",
+    type: "article",
+  },
+  twitter: {
+    title: "Housing signals across 335 US cities | Aryan Mudhole",
+    description: "Merged socio-economic datasets for 335 cities into one regression model, then read it for pricing patterns and growth signals, written as a narrative a non-technical reader can act on rather than\u2026",
+  },
+  alternates: { canonical: "/projects/housing-price" },
+};
+
 export default function HousingProject() {
   return (
     <section className="max-w-3xl mx-auto px-6 py-24">

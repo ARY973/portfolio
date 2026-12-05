@@ -2,6 +2,24 @@ import Link from "next/link";
 
 import CodeBlock from "../../components/CodeBlock";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Scoring borrowers for a micro-lender | Aryan Mudhole",
+  description: "Benchmarked logistic regression, random forest, gradient boosting and an MLP on 4,269 loan applications. The data carries an approve/reject label rather than an observed default flag, so rejection\u2026",
+  openGraph: {
+    title: "Scoring borrowers for a micro-lender | Aryan Mudhole",
+    description: "Benchmarked logistic regression, random forest, gradient boosting and an MLP on 4,269 loan applications. The data carries an approve/reject label rather than an observed default flag, so rejection\u2026",
+    url: "/projects/loan-default",
+    type: "article",
+  },
+  twitter: {
+    title: "Scoring borrowers for a micro-lender | Aryan Mudhole",
+    description: "Benchmarked logistic regression, random forest, gradient boosting and an MLP on 4,269 loan applications. The data carries an approve/reject label rather than an observed default flag, so rejection\u2026",
+  },
+  alternates: { canonical: "/projects/loan-default" },
+};
+
 const code = `
 import pandas as pd
 import numpy as np
