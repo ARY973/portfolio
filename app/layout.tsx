@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import SiteNav from "./components/SiteNav";
+import ScrollReveal from "./components/ScrollReveal";
 
 /* Fonts are self-hosted rather than fetched from Google at build time.
    next/font/google downloads the files on every cold build, so a hiccup
@@ -73,6 +74,7 @@ export default function RootLayout({
     >
       <body>
         <SiteNav />
+        <ScrollReveal />
 
         <main id="main">{children}</main>
 
