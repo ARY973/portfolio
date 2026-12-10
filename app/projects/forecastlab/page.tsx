@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import PipelineFlow from "../../components/PipelineFlow";
@@ -179,6 +180,22 @@ export default function ProjectPage() {
         holdout. That agreement is the evidence that the harness is measuring
         what it says it is, before any of the model numbers mean anything.
       </p>
+
+      <figure className="mb-10">
+        <Image
+          src="/projects/forecastlab-backtest.png"
+          alt="The app's Backtest tab: a leaderboard averaged across three windows with SARIMA first, and a stability table below it"
+          width={1760}
+          height={1827}
+          sizes="(min-width: 768px) 48rem, 100vw"
+          className="w-full h-auto"
+          style={{ border: "1px solid var(--rule)" }}
+        />
+        <figcaption className="mt-3 text-sm" style={{ color: "var(--ink-3)" }}>
+          The Backtest tab producing the table above. The figures on this page
+          are that run, not a transcription of it.
+        </figcaption>
+      </figure>
 
       <h2 className="text-2xl md:text-3xl mb-3">
         Best average is not most dependable
