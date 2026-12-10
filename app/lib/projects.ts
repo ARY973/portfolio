@@ -18,6 +18,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "forecastlab",
+    field: "Forecasting",
+    year: "Dec 2026",
+    title: "The split that picked the wrong winner",
+    summary:
+      "A forecasting workbench: load a CSV, pick the date and value columns, and it puts them on a regular grid, then scores seven forecasters \u2014 naive, seasonal naive, SARIMA, Holt-Winters, random forest, gradient boosting and SVR \u2014 against a chronological holdout, and again across rolling-origin windows. 1,761 lines across six modules, with the modelling kept out of the UI so the same functions run in the app and in a script.",
+    finding:
+      "On US quarterly CPI a single holdout ranks SVR first and SARIMA fourth of seven. Across three rolling windows that inverts \u2014 SARIMA averages 3.11 RMSE against SVR's 3.28. One split was enough to pick the wrong model, which is why the app will not let you stop at one.",
+    tech: ["Python", "Streamlit", "statsmodels", "scikit-learn", "pandas", "Matplotlib"],
+    href: "/projects/forecastlab",
+  },
+  {
     id: "bsky-streaming",
     field: "Streaming",
     year: "Nov 2026",

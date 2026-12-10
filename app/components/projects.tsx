@@ -9,9 +9,10 @@ export default function Projects() {
         className="prose-serif text-lg max-w-[58ch] mb-14"
         style={{ color: "var(--ink-2)" }}
       >
-        Seven builds. Some are models, some are the pipelines that keep the
-        data arriving. Each one is carried past its output to the decision it
-        was supposed to inform.
+        Eight builds. Some are models, some are the pipelines that keep the
+        data arriving, one is a tool for deciding which model to believe. Each
+        one is carried past its output to the decision it was supposed to
+        inform.
       </p>
 
       <div className="rule-top" style={{ borderColor: "var(--rule-firm)" }}>
