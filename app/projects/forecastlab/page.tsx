@@ -74,17 +74,16 @@ export default function ProjectPage() {
       </p>
 
       <p className="prose-serif max-w-[62ch] mb-10">
-        It runs at{" "}
-        <a
-          href="https://forecastlab-aryan.streamlit.app/"
-          className="link"
-          target="_blank"
-          rel="noreferrer"
-        >
-          forecastlab-aryan.streamlit.app
-        </a>{" "}
-        with three datasets bundled, so there is something to forecast without
-        finding a CSV first. The code is at{" "}
+        Every figure below is explorable at{" "}
+        <Link href="/forecastlab" className="link">
+          /forecastlab
+        </Link>
+        , which is instant because it was all computed in advance; the app
+        itself runs on your own data at{" "}
+        <Link href="/forecastlab/live" className="link">
+          /forecastlab/live
+        </Link>
+        , in the browser, with no server behind it. The code is at{" "}
         <a
           href="https://github.com/ARY973/forecastlab"
           className="link"
@@ -346,13 +345,26 @@ export default function ProjectPage() {
           number improvable.
         </p>
         <p
-          className="prose-serif text-[0.95rem]"
+          className="prose-serif text-[0.95rem] mb-3"
           style={{ color: "var(--ink-2)" }}
         >
           Interval coverage is reported for SARIMA only, because it is the
           one model here that returns prediction intervals rather than a bare
           point forecast. The other six are scored on point accuracy alone,
           which says nothing about how well they know what they do not know.
+        </p>
+        <p
+          className="prose-serif text-[0.95rem]"
+          style={{ color: "var(--ink-2)" }}
+        >
+          One more thing you can check yourself, and should: these numbers are
+          not identical in every runtime. Run the same code in the browser
+          build, which carries scikit-learn 1.8.0 against the 1.9.1 these
+          figures came from, and the econometric models and both benchmarks
+          reproduce to four decimals while the random forest moves — 5.1724
+          becomes 5.0111. Same seed, same data, different build of the library.
+          Worth knowing before quoting a tree-based score to four decimals
+          anywhere.
         </p>
       </div>
 
