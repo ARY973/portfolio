@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import results from "./results.json";
 
@@ -48,9 +48,30 @@ const DATA = results as unknown as {
   datasets: Dataset[];
 };
 
-const W = 760;
-const H = 300;
-const PAD = { top: 16, right: 116, bottom: 30, left: 52 };
+/* Two geometries rather than one scaled down. An SVG viewBox scales its text
+   along with everything else, so the desktop chart on a phone renders 11px
+   labels at about 5px. The narrow preset uses a smaller coordinate space, which
+   makes the same nominal type roughly twice the size on screen, and drops the
+   furniture that has nowhere to go at that width. */
+const WIDE = {
+  w: 760,
+  h: 300,
+  pad: { top: 16, right: 116, bottom: 30, left: 52 },
+  rowH: 44,
+  slopeInset: 160,
+  endLabel: true,
+  slopeValues: true,
+};
+
+const NARROW = {
+  w: 380,
+  h: 250,
+  pad: { top: 14, right: 26, bottom: 26, left: 38 },
+  rowH: 34,
+  slopeInset: 112,
+  endLabel: false,
+  slopeValues: false,
+};
 
 const num = (r: Row | undefined, k: string) =>
   r && typeof r[k] === "number" ? (r[k] as number) : NaN;
@@ -85,6 +106,18 @@ export default function ForecastExplorer() {
 
   const [hover, setHover] = useState<number | null>(null);
   const [view, setView] = useState<"tail" | "all">("tail");
+
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const G = narrow ? NARROW : WIDE;
+  const { w: W, h: H, pad: PAD } = G;
 
   // ---- series chart geometry -------------------------------------------
   /* The series runs for decades and the held-out tail is 24 points of it, so
@@ -132,13 +165,13 @@ export default function ForecastExplorer() {
     for (let t = Math.ceil(yLo / step) * step; t <= yHi; t += step) ticks.push(t);
 
     return { x, y, line, yLo, yHi, ticks, n, from, step };
-  }, [ds, view, testStart]);
+  }, [ds, view, testStart, W, H, PAD]);
 
   const year = (iso: string) => iso.slice(0, 4);
 
   // ---- rank slope geometry ---------------------------------------------
-  const SLOPE_H = 44 * DATA.models.length + 48;
-  const slopeY = (rank: number) => 30 + (rank - 1) * 44;
+  const SLOPE_H = G.rowH * DATA.models.length + 48;
+  const slopeY = (rank: number) => 30 + (rank - 1) * G.rowH;
 
   return (
     <div>
@@ -313,18 +346,20 @@ export default function ForecastExplorer() {
             stroke="var(--signal)"
             strokeWidth={2}
           />
-          <text
-            x={W - PAD.right + 8}
-            y={
-              chart.y(
-                ds.forecasts[model][ds.forecasts[model].length - 1],
-              ) + 4
-            }
-            fontSize={11}
-            fill="var(--signal)"
-          >
-            {model}
-          </text>
+          {G.endLabel && (
+            <text
+              x={W - PAD.right + 8}
+              y={
+                chart.y(
+                  ds.forecasts[model][ds.forecasts[model].length - 1],
+                ) + 4
+              }
+              fontSize={11}
+              fill="var(--signal)"
+            >
+              {model}
+            </text>
+          )}
 
           {/* x labels: first, split point, last */}
           {[chart.from, testStart, chart.n - 1].map((i) => (
@@ -381,8 +416,8 @@ export default function ForecastExplorer() {
         <p className="text-sm mt-1 tabular" style={{ color: "var(--ink-3)" }}>
           {hover === null ? (
             <>
-              Hover the chart to read a point. Grey lines are the other{" "}
-              {DATA.models.length - 1} models.
+              {narrow ? "Tap" : "Hover"} the chart to read a point. Grey lines
+              are the other {DATA.models.length - 1} models.
             </>
           ) : (
             <>
@@ -408,10 +443,10 @@ export default function ForecastExplorer() {
           role="img"
           aria-label="Rank under a single split compared with rank across three windows"
         >
-          <text x={150} y={14} textAnchor="middle" fontSize={11} fill="var(--ink-3)">
+          <text x={G.slopeInset - 10} y={14} textAnchor="end" fontSize={11} fill="var(--ink-3)">
             One split
           </text>
-          <text x={W - 150} y={14} textAnchor="middle" fontSize={11} fill="var(--ink-3)">
+          <text x={W - G.slopeInset + 10} y={14} textAnchor="start" fontSize={11} fill="var(--ink-3)">
             {DATA.settings.nWindows} windows
           </text>
 
@@ -422,17 +457,17 @@ export default function ForecastExplorer() {
             return (
               <g key={m} onClick={() => setPicked(m)} style={{ cursor: "pointer" }}>
                 <line
-                  x1={160}
+                  x1={G.slopeInset}
                   y1={slopeY(a)}
-                  x2={W - 160}
+                  x2={W - G.slopeInset}
                   y2={slopeY(b)}
                   stroke={on ? "var(--signal)" : "var(--rule-firm)"}
                   strokeWidth={on ? 2 : 1}
                 />
-                <circle cx={160} cy={slopeY(a)} r={on ? 4.5 : 3} fill={on ? "var(--signal)" : "var(--rule-firm)"} />
-                <circle cx={W - 160} cy={slopeY(b)} r={on ? 4.5 : 3} fill={on ? "var(--signal)" : "var(--rule-firm)"} />
+                <circle cx={G.slopeInset} cy={slopeY(a)} r={on ? 4.5 : 3} fill={on ? "var(--signal)" : "var(--rule-firm)"} />
+                <circle cx={W - G.slopeInset} cy={slopeY(b)} r={on ? 4.5 : 3} fill={on ? "var(--signal)" : "var(--rule-firm)"} />
                 <text
-                  x={152}
+                  x={G.slopeInset - 8}
                   y={slopeY(a) + 4}
                   textAnchor="end"
                   fontSize={11}
@@ -440,15 +475,17 @@ export default function ForecastExplorer() {
                 >
                   {m}
                 </text>
-                <text
-                  x={W - 152}
-                  y={slopeY(b) + 4}
-                  fontSize={11}
-                  fill={on ? "var(--signal)" : "var(--ink-3)"}
-                  className="tabular"
-                >
-                  {fmt(num(ds.backtest.find((r) => r.model === m), "RMSE"), 4)}
-                </text>
+                {G.slopeValues && (
+                  <text
+                    x={W - G.slopeInset + 8}
+                    y={slopeY(b) + 4}
+                    fontSize={11}
+                    fill={on ? "var(--signal)" : "var(--ink-3)"}
+                    className="tabular"
+                  >
+                    {fmt(num(ds.backtest.find((r) => r.model === m), "RMSE"), 4)}
+                  </text>
+                )}
               </g>
             );
           })}
